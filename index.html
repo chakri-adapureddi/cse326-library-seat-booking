@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibSpace | Smart Library Seat & Resource Booking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">📚 <span>LibSpace</span> Smart Reserve</div>
+    <nav class="nav-controls">
+      <button id="btnStudentView" class="tab-btn active">Student Portal</button>
+      <button id="btnAdminView" class="tab-btn">Admin Dashboard</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- STUDENT VIEW -->
+    <section id="studentView" class="view-section active">
+      <div class="dashboard-grid">
+        <!-- Left: Visual Seat Map -->
+        <div class="card map-card">
+          <div class="card-header">
+            <h2>Floor 2 — Central Reading Hall</h2>
+            <div class="legend">
+              <span><i class="dot available"></i> Available</span>
+              <span><i class="dot selected"></i> Selected</span>
+              <span><i class="dot occupied"></i> Occupied</span>
+              <span><i class="dot maintenance"></i> Maintenance</span>
+            </div>
+          </div>
+
+          <div class="zone-filter">
+            <button class="filter-btn active" data-zone="all">All Zones</button>
+            <button class="filter-btn" data-zone="Quiet Zone">Quiet Zone</button>
+            <button class="filter-btn" data-zone="Tech Pod">Tech Pods (PC)</button>
+            <button class="filter-btn" data-zone="Group Table">Group Study</button>
+          </div>
+
+          <div id="seatGrid" class="seat-grid"></div>
+        </div>
+
+        <!-- Right: Booking Panel & Active Timer -->
+        <div class="side-panel">
+          <div class="card booking-card">
+            <h3>Reserve a Seat</h3>
+            <form id="bookingForm">
+              <div class="form-group">
+                <label>Selected Seat</label>
+                <input type="text" id="selectedSeatInput" placeholder="Click a seat on the map" readonly required />
+              </div>
+              <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="studentName" placeholder="Enter your full name" required />
+              </div>
+              <div class="form-group">
+                <label>Registration Number</label>
+                <input type="text" id="regNumber" placeholder="e.g., 1260XXXX" required />
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <select id="durationSelect">
+                  <option value="30">30 Minutes</option>
+                  <option value="60" selected>1 Hour</option>
+                  <option value="120">2 Hours</option>
+                  <option value="0.15">Demo Mode (9 Seconds Auto-Release)</option>
+                </select>
+              </div>
+              <button type="submit" class="primary-btn">Confirm Reservation</button>
+            </form>
+          </div>
+
+          <div class="card active-bookings-card">
+            <h3>Live Active Sessions</h3>
+            <div id="activeSessionsList" class="session-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="adminView" class="view-section">
+      <div class="stats-row">
+        <div class="stat-box">
+          <h4>Total Capacity</h4>
+          <p id="statTotal">24</p>
+        </div>
+        <div class="stat-box">
+          <h4>Available Now</h4>
+          <p id="statAvailable" class="text-green">0</p>
+        </div>
+        <div class="stat-box">
+          <h4>Occupied</h4>
+          <p id="statOccupied" class="text-red">0</p>
+        </div>
+        <div class="stat-box">
+          <h4>Utilization Rate</h4>
+          <p id="statRate">0%</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Admin Seat Control & Booking Logs</h3>
+          <button id="resetAllBtn" class="danger-btn">Reset All Bookings</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Seat ID</th>
+              <th>Zone</th>
+              <th>Status</th>
+              <th>Booked By</th>
+              <th>Reg. No</th>
+              <th>Time Remaining</th>
+              <th>Admin Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Pass Modal -->
+  <div id="passModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close-btn">&times;</span>
+      <h2>🎟️ Library Seat Pass</h2>
+      <div id="passDetails" class="pass-box"></div>
+      <button onclick="window.print()" class="primary-btn">Print / Save Pass</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
